@@ -22,7 +22,7 @@
     "dotenv": "^18.0.1",
     "kysely": "^0.29.6",
     "lucide-react": "^1.49.0",
-    "mysql2": "^3.24.6",
+    "mysql2": "^3.26.1",
     "next": "^16.3.8",
     "nodemailer": "^10.0.15",
     "react": "19.2.0",
@@ -51,5 +51,3 @@
     "unrs-resolver@1.11.1": true
   }
 }
-
-
