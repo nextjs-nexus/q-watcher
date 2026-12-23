@@ -1,8 +1,16 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, Bookmark, Check, Film, Lock, Search, Star, Unlock } from 'lucide-react';
 import Logo from '@/components/Logo';
 import DemoSignInButton from '@/components/DemoSignInButton';
 import { getViewer } from '@/lib/session';
+import { structuredData } from '@/lib/structured-data';
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: '/',
+  },
+};
 
 const features = [
   { icon: Bookmark, title: 'Save what’s next', description: 'Build your To Watch list for movie nights and your next series.' },
@@ -27,6 +35,10 @@ export default async function Home() {
 
   return (
     <main className="relative isolate overflow-hidden bg-[#050807]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
       <div aria-hidden="true" className="pointer-events-none absolute -right-40 top-0 -z-10 h-[600px] w-[600px] rounded-full bg-[#B6FF3C]/5 blur-[120px]" />
       <nav aria-label="Main navigation" className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-6">
         <Logo />

@@ -14,6 +14,7 @@ const publicPaths = [
   '/reset-password',
   '/sitemap.xml',
   '/robots.txt',
+  '/llms.txt',
 ];
 
 const publicPathPatterns = [

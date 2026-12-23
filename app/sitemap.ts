@@ -1,9 +1,10 @@
 import { getTopRatedMovies } from '@/lib/tmdb';
 import type { MetadataRoute } from 'next';
+import { site } from '@/lib/site';
 
 export const dynamic = 'force-dynamic';
 
-const BASE_URL = (process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000').replace(/\/$/, '');
+const BASE_URL = site.url;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const { movies } = await getTopRatedMovies(1);
@@ -17,10 +18,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
     return [
         {
-            url: BASE_URL,
+            url: `${BASE_URL}/`,
+            lastModified: site.updated,
+            changeFrequency: 'monthly',
+            priority: 1,
+        },
+        {
+            url: `${BASE_URL}/list`,
             lastModified: new Date(),
             changeFrequency: 'daily',
-            priority: 1,
+            priority: 0.9,
         },
         ...movieEntries,
     ];

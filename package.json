@@ -23,8 +23,8 @@
     "kysely": "^0.29.9",
     "lucide-react": "^1.49.0",
     "mysql2": "^3.26.6",
-    "next": "^16.3.8",
-    "nodemailer": "^10.6.7",
+    "next": "^16.5.3",
+    "nodemailer": "^10.6.11",
     "react": "19.2.0",
     "react-dom": "19.2.0",
     "tailwind-merge": "^3.4.0"
@@ -45,7 +45,8 @@
   "overrides": {
     "@typescript-eslint/typescript-estree": {
       "minimatch": "^11.0.5"
-    }
+    },
+    "eslint-plugin-react-hooks": "7.0.1"
   },
   "allowScripts": {
     "unrs-resolver@1.11.1": true
